@@ -3,7 +3,7 @@ name = "xmip-core-test-module"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-test-module"
+repository = "https://github.com/xmip-io/xmip-core-test-module"
 description = "An external module over the Xmip ABI, built by itself and loaded by the runtime's loader in its tests: a content contract with its entrypoint, contract table and lifecycle."
 publish.workspace = true
 
