@@ -1,7 +1,8 @@
 # xmip-core-test-module
 
 An external module: a content contract built by itself, in Rust here, and
-loaded over the ABI rather than linked. ADR-0012 makes `include/xmip_module.h`
+loaded over the application binary interface (ABI) rather than linked.
+Architecture decision record ADR-0012 makes `include/xmip_module.h`
 in xmip-core-abi the boundary it conforms to; an external module or assembly
 handles its own compilation, not Xmip (ADR-0042, amendment 2026-11-05). It is
 what the runtime's loader is tested against, so it mounts beside the
