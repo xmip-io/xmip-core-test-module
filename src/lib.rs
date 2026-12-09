@@ -84,6 +84,7 @@ contract::export_contract!(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use xcore::settings::given;
 
     #[test]
     fn the_identity_contract_holds_any_stream_and_names_itself() {
@@ -95,13 +96,7 @@ mod tests {
 
     #[test]
     fn rust_declares_its_settings_and_reads_through_them() {
-        assert!(SETTINGS.problems().is_empty(), "{:?}", SETTINGS.problems());
-        let given = |name: &str, value: &str| {
-            (
-                name.to_string(),
-                xcore::settings::Given::Text(value.to_string()),
-            )
-        };
+        SETTINGS.assert_sound();
         assert!(Factory.open(Applies::Both, &[]).is_ok(), "bare");
         let bound = Factory
             .open(Applies::Receive, &[given("reference", "any")])
