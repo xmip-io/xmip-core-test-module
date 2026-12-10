@@ -1,5 +1,3 @@
-#![forbid(unsafe_code)]
-
 //! The Rust content contract — a technology of `xmip-core-contract`, as a
 //! loadable module rather than a crate the runtime links.
 //!
@@ -25,6 +23,7 @@ use stream::Stream;
 use xcore::settings::{Applies, Kind, Presence, Setting, Settings};
 
 /// Every Stream holds: the identity contract.
+#[derive(Debug)]
 pub struct Held(ContractDescriptor);
 
 impl Contract for Held {
@@ -42,6 +41,7 @@ impl Contract for Held {
 }
 
 /// Makes the identity contract from any descriptor.
+#[derive(Debug)]
 pub struct Factory;
 
 impl ContractFactory for Factory {
@@ -84,28 +84,31 @@ contract::export_contract!(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::assert_matches;
     use xcore::settings::given;
 
     #[test]
     fn the_identity_contract_holds_any_stream_and_names_itself() {
-        let contract = Factory.load("any").expect("loaded");
+        let contract = Factory.load("any").expect("any reference should load");
         assert_eq!(contract.descriptor().id.0, "rust");
         let stream = Stream::new(xcore::StreamId::new(1), vec![0xff, 0], None);
-        assert!(contract.validate(&stream).expect("judged").valid);
+        let judged = contract.validate(&stream);
+        assert!(judged.expect("any Stream should be judged").valid);
     }
 
     #[test]
     fn rust_declares_its_settings_and_reads_through_them() {
         SETTINGS.assert_sound();
-        assert!(Factory.open(Applies::Both, &[]).is_ok(), "bare");
+        // A contract is not `Debug`: the open prints its error alone.
+        assert_matches!(Factory.open(Applies::Both, &[]).map(drop), Ok(()), "bare");
         let bound = Factory
             .open(Applies::Receive, &[given("reference", "any")])
-            .expect("bound");
+            .expect("a reference should bind");
         assert!(bound.descriptor().id.0.contains("rust"));
         let refused = Factory
             .open(Applies::Send, &[given("unheard_of", "x")])
             .err()
-            .expect("an unknown setting is refused");
+            .expect("an unknown setting should be refused");
         assert!(
             refused.message.contains("unheard_of"),
             "{}",
