@@ -14,6 +14,8 @@ path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+# The media types' and header fields' names, each written once.
+codec = { workspace = true }
 # The contract trait, and the export that gives this crate its entry point and
 # table: what a provider's Rust contract depends on too.
 contract = { workspace = true }

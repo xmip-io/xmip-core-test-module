@@ -57,7 +57,7 @@ impl ContractFactory for Factory {
         Ok(Box::new(Held(ContractDescriptor {
             id: ContractId("rust".to_string()),
             version: "1".to_string(),
-            representation: "application/octet-stream".to_string(),
+            representation: codec::mime::OCTET_STREAM.to_string(),
         })))
     }
 }
