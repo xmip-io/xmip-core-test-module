@@ -19,7 +19,7 @@
 use contract::{
     Contract, ContractDescriptor, ContractError, ContractFactory, ContractId, ValidationResult,
 };
-use stream::Stream;
+use stream::XmipStream;
 use xcore::settings::{Applies, Kind, Presence, Setting, Settings};
 
 /// Every Stream holds: the identity contract.
@@ -31,11 +31,11 @@ impl Contract for Held {
         &self.0
     }
 
-    fn identify(&self, _stream: &Stream) -> Result<bool, ContractError> {
+    fn identify(&self, _stream: &XmipStream) -> Result<bool, ContractError> {
         Ok(true)
     }
 
-    fn validate(&self, _stream: &Stream) -> Result<ValidationResult, ContractError> {
+    fn validate(&self, _stream: &XmipStream) -> Result<ValidationResult, ContractError> {
         Ok(ValidationResult::of(Vec::new()))
     }
 }
@@ -91,7 +91,7 @@ mod tests {
     fn the_identity_contract_holds_any_stream_and_names_itself() {
         let contract = Factory.load("any").expect("any reference should load");
         assert_eq!(contract.descriptor().id.0, "rust");
-        let stream = Stream::new(xcore::StreamId::new(1), vec![0xff, 0], None);
+        let stream = XmipStream::new(xcore::XmipStreamId::new(1), vec![0xff, 0], None);
         let judged = contract.validate(&stream);
         assert!(judged.expect("any Stream should be judged").valid);
     }
