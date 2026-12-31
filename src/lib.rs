@@ -19,7 +19,7 @@
 use contract::{
     Contract, ContractDescriptor, ContractError, ContractFactory, ContractId, ValidationResult,
 };
-use stream::XmipStream;
+use stream::BaseStream;
 use xcore::settings::{Applies, Kind, Presence, Setting, Settings};
 
 /// Every Stream holds: the identity contract.
@@ -31,11 +31,11 @@ impl Contract for Held {
         &self.0
     }
 
-    fn identify(&self, _stream: &XmipStream) -> Result<bool, ContractError> {
+    fn identify(&self, _stream: &BaseStream) -> Result<bool, ContractError> {
         Ok(true)
     }
 
-    fn validate(&self, _stream: &XmipStream) -> Result<ValidationResult, ContractError> {
+    fn validate(&self, _stream: &BaseStream) -> Result<ValidationResult, ContractError> {
         Ok(ValidationResult::of(Vec::new()))
     }
 }
@@ -85,6 +85,7 @@ contract::export_contract!(
 mod tests {
     use super::*;
     use std::assert_matches;
+    use stream::XmipStream;
     use xcore::settings::given;
 
     #[test]
